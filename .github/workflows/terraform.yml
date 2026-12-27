@@ -117,5 +117,5 @@ jobs:
         run: terraform apply -auto-approve -input=false
 
       - name: Terraform Destroy
-        if: inputs.action == 'destroy'
+        if: inputs.action == 'apply' || inputs.action == 'destroy'
         run: terraform destroy -auto-approve -input=false
