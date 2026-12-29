@@ -6,6 +6,15 @@ on:
 
   workflow_dispatch:
     inputs:
+      environment:
+        description: Select Environment
+        required: true
+        type: choice
+        options:
+          - development
+          - Testing
+          - production
+        default: development      
       action:
         description: 'Select Terraform action'
         required: true
@@ -47,7 +56,7 @@ jobs:
   validate:
     name: Terraform
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ inputs.environment }}
 
     env:
       AWS_REGION: ${{ inputs.aws_region || vars.AWS_REGION }}
